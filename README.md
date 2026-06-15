@@ -23,21 +23,28 @@ An AI-powered Research Agent built using Python, Gemini, LangChain, and LangGrap
 
 ## Project Architecture
 
-User Query
-↓
-Gemini LLM
-↓
-AI Agent (ReAct Pattern)
-↓
-Tool Selection
-├── DuckDuckGo Search
-└── Wikipedia Search
-↓
-Information Retrieval
-↓
-Response Generation
-↓
-Final Answer
+                      User Query
+                           │
+                           ▼
+                        Agent
+                           │
+             ┌─────────────┴─────────────┐
+             ▼                           ▼
+       Search Tool                 Wiki Tool
+      (DuckDuckGo)                (Wikipedia)
+             │                           │
+             └─────────────┬─────────────┘
+                           ▼
+                 Information Retrieval
+                           │
+                           ▼
+                      Gemini LLM
+                           │
+                           ▼
+                    Reasoning & Summary
+                           │
+                           ▼
+                      Final Answer
 
 ## Project Structure
 
